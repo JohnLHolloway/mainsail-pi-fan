@@ -1,4 +1,4 @@
-# mainsail-pi-fan
+# Raspberry Pi fan speed in Mainsail
 
 I already had the temperature of my Raspberry Pi in Mainsail. What I wanted to know was whether the fan was running and how fast it was turning. I could SSH into the Pi and get that information, so I figured I might as well put it right under the temperature.
 
@@ -9,6 +9,8 @@ I already had the temperature of my Raspberry Pi in Mainsail. What I wanted to k
 That's an example of the layout. I was seeing about 3,125 RPM on the lowest setting. The 29% is the duty cycle Linux asked for. It doesn't mean the fan is turning at 29% of its maximum speed. The RPM comes from the tachometer, which is why I wanted to see both numbers.
 
 The first version put a script tag in Mainsail's index.html. That worked fine until I started thinking about what would happen the next time I updated Mainsail. This version has Nginx add the tag as it serves the page, so there's nothing to put back in the Mainsail directory after an update.
+
+[Check your Pi](#before-you-start) · [Install](#install) · [Verify](#3-verify) · [Remove it](#remove-it)
 
 ## What it does
 
@@ -38,6 +40,13 @@ Check for a **Raspberry Pi** row in the temperature panel. If yours has a differ
 ## Install
 
 Wait until the printer is idle. Run these from the repo directory as your normal Pi user. Check for existing files and routes with the same names first. Keep the dashboard on a trusted network. Anyone who can reach the site can read the two new URLs unless you restrict them.
+
+If you haven't downloaded the files yet, run this on the Pi:
+
+~~~sh
+git clone https://github.com/JohnLHolloway/mainsail-pi-fan.git
+cd mainsail-pi-fan
+~~~
 
 ### 1. Start the reader
 
@@ -137,5 +146,9 @@ python3 -m unittest test_monitor
 node test_ui.js
 python3 test_nginx.py
 ~~~
+
+## Related notes
+
+[Using the Lapis With My 3D Printer and Home Server](https://www.johnholloway.us/posts/lapis-3-what-i-leave-running.html) covers the Ender 3 V2 and Pi 5 setup I use.
 
 [MIT license](LICENSE)
