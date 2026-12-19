@@ -1,0 +1,11 @@
+[Unit]
+Description=Read-only Pi fan telemetry for Mainsail
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/pi-fan/monitor.py
+Restart=on-failure
+RestartSec=30
+UMask=0022
+NoNewPrivileges=yes
+Nice=10
+[Install]
+WantedBy=default.target
